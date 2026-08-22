@@ -1,0 +1,12 @@
+app:
+  jwt:
+    secret: segredo-de-teste-com-mais-de-32-caracteres-ok
+    expiracao-minutos: 60
+  financeiro:
+    multa-padrao: 2.00
+    juros-mensal-padrao: 1.00
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
