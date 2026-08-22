@@ -296,9 +296,9 @@ Os testes de entidade rodam em milissegundos e cobrem a maior parte do risco:
 ```
 docker-compose.yml     Postgres 16, volume nomeado, porta 5432
 src/main/resources/db/migration/
-  V1__usuarios.sql
-  V2__parceiros.sql
-  V3__titulos_pagamentos.sql
+  V1__parceiro.sql
+  V2__titulo_pagamento.sql
+  V3__usuario.sql
   V4__seed_usuarios.sql
 ```
 
