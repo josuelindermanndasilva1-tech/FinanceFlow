@@ -116,6 +116,17 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
+					<!--
+						O surefire so pega *Test.java por padrao. Os testes de
+						integracao deste projeto terminam em *IT, entao sem isso
+						eles nunca rodariam no `mvn verify`. Incluir aqui em vez de
+						adicionar o failsafe evita duplicar a config de socket abaixo.
+					-->
+					<includes>
+						<include>**/*Test.java</include>
+						<include>**/*Tests.java</include>
+						<include>**/*IT.java</include>
+					</includes>
 					<environmentVariables>
 						<!--
 							Onde o socket do Docker esta na otica de QUEM roda o daemon.
