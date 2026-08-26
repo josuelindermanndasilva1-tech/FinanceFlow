@@ -1,0 +1,15 @@
+# Contexto de build: quanto menor, mais rapido o build e menor o risco de
+# um arquivo local vazar para dentro de uma camada da imagem.
+.git
+.gitignore
+.gitattributes
+target/
+.idea/
+.vscode/
+.mvn/wrapper/maven-wrapper.jar
+.claude/
+docs/
+*.md
+.env
+node_modules/
+dist/

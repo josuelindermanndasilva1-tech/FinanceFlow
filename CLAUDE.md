@@ -15,13 +15,19 @@ A execução é guiada por dois documentos, nesta ordem de autoridade:
 - `docs/financeflow-arquitetura.md` — o mapa do sistema inteiro e o *porquê* de
   cada decisão (FASES 01–18, três anéis). É o que se consulta ao decidir.
 
-Trabalho é feito **uma fase por vez, inline**, com commit ao fim de cada uma.
-Não adiantar fases nem construir os anéis 2 e 3 sem pedido explícito.
+Trabalho é feito **uma fase por vez, inline**. `main` é protegida: cada fase
+sai numa branch `feature/<modulo>` e entra por Pull Request — não há push
+direto. Não adiantar fases nem construir os anéis 2 e 3 sem pedido explícito.
+
+Exceção já aplicada: a parte Docker da FASE 15 (Dockerfile multi-stage e
+serviço `app` no compose) foi antecipada a pedido, para o projeto subir com um
+comando. O CI dessa fase continua pendente.
 
 ## Comandos
 
 ```bash
 docker compose up -d                     # Postgres local na porta 5434
+docker compose --profile full up -d --build   # + backend containerizado
 ./mvnw clean test                        # suíte inteira
 ./mvnw test -Dtest=TituloTest            # uma classe
 ./mvnw test -Dtest=TituloTest#nasceAbertoComSaldoIgualAoValorOriginal
@@ -83,7 +89,9 @@ demanda, nunca gravada.
 - **`@Enumerated(EnumType.STRING)`**, nunca `ORDINAL`.
 - **Todo `@ManyToOne` é `FetchType.LAZY`** (o default `EAGER` é armadilha de N+1).
 - **Segredo só por variável de ambiente** (`APP_JWT_SECRET`). `.env` não vai
-  para o git.
+  para o git; `.env.example` é o template versionado. O compose lê `DB_NAME`,
+  `DB_USER` e `DB_PASSWORD` do `.env`, com default `financeiro` para não
+  invalidar o volume `financeiro-pgdata` já existente.
 
 ## Ambiente local (macOS + Colima)
 
