@@ -37,6 +37,9 @@ node_modules/
 dist/
 .angular/
 
+### Clone vago do proprio repo, criado por engano ###
+/FinanceFlow/
+
 ### Logs ###
 *.log
 
