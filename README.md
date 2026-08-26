@@ -64,6 +64,19 @@ Sobe PostgreSQL + backend. O backend **só inicia depois que o healthcheck do
 banco passa** — sem isso o Flyway falharia tentando migrar um Postgres que
 ainda está inicializando.
 
+| Serviço | Porta no host | Ajustável por |
+|---|---|---|
+| PostgreSQL | `5434` | — |
+| Backend | `8081` | `APP_PORT` no `.env` |
+
+Portas fora do default porque `5432`, `5433` e `8080` costumam estar ocupadas
+por outros projetos na mesma máquina. Dentro da rede do Compose os serviços
+continuam em `5432` e `8080`.
+
+O `Dockerfile` é multi-stage: o estágio de build (JDK + Maven + `~/.m2`) pesa
+~800 MB e é descartado; a imagem final carrega só o JRE e o jar, e roda como
+usuário não-root.
+
 ### Testes
 
 ```bash
