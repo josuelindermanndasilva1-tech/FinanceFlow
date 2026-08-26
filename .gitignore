@@ -32,5 +32,20 @@ build/
 ### VS Code ###
 .vscode/
 
+### Node / Angular (FASE 16+) ###
+node_modules/
+dist/
+.angular/
+
+### Clone vago do proprio repo, criado por engano ###
+/FinanceFlow/
+
+### Logs ###
+*.log
+
 ### Segredos ###
 .env
+# Versionado de proposito: e o template, nao o segredo.
+!.env.example
+application-local.yml
+application-local.properties

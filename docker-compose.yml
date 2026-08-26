@@ -1,21 +1,42 @@
-
 services:
   postgres:
     image: postgres:16-alpine
     container_name: financeiro-db
     environment:
-      POSTGRES_DB: financeiro
-      POSTGRES_USER: financeiro
-      POSTGRES_PASSWORD: financeiro
+      POSTGRES_DB: ${DB_NAME:-financeiro}
+      POSTGRES_USER: ${DB_USER:-financeiro}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-financeiro}
+    # 5434 no host: 5432 e 5433 estao ocupadas por outros projetos da maquina.
     ports:
       - "5434:5432"
     volumes:
       - financeiro-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U financeiro -d financeiro"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-financeiro} -d ${DB_NAME:-financeiro}"]
       interval: 5s
       timeout: 5s
       retries: 10
+
+  app:
+    # Perfil "full": `docker compose up -d` sobe so o banco, preservando o ciclo
+    # de dev com ./mvnw spring-boot:run. `--profile full` sobe o sistema inteiro.
+    profiles: ["full"]
+    build: .
+    container_name: financeiro-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Dentro da rede do compose o banco atende em postgres:5432 — a porta 5434
+      # so existe do lado do host.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-financeiro}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-financeiro}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-financeiro}
+      APP_JWT_SECRET: ${APP_JWT_SECRET}
+    # 8081 no host por default: a 8080 costuma estar ocupada por outro projeto
+    # da maquina. Dentro da rede do compose o app continua em 8080.
+    ports:
+      - "${APP_PORT:-8081}:8080"
 
 volumes:
   financeiro-pgdata:
