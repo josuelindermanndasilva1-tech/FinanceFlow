@@ -34,3 +34,6 @@ build/
 
 ### Segredos ###
 .env
+
+### Clone vago do proprio repo, criado por engano ###
+/FinanceFlow/
